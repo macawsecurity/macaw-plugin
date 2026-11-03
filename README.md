@@ -1,7 +1,7 @@
 # MACAW for Claude Code and Codex
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.2.6-green.svg)](https://github.com/macawsecurity/macaw-plugin)
+[![Version](https://img.shields.io/badge/version-0.2.4-green.svg)](https://github.com/macawsecurity/macaw-plugin)
 [![Harness](https://img.shields.io/badge/harness-Claude%20Code%20%7C%20Codex-blue.svg)](https://github.com/macawsecurity/macaw-plugin)
 
 **Hooks that put every tool call, prompt, and skill load a coding agent makes through a policy decision before it runs.**
@@ -128,8 +128,8 @@ The log is local and unsigned. Only the sidecar produces a signed audit trail.
 
 | plugin | harness | sidecar routes | commands |
 |---|---|---|---|
-| `macaw-cc` | Claude Code | `/claudecode/*` | `/macaw-cc:observe`, `/macaw-cc:protect` |
-| `macaw-cx` | Codex | `/codex/*` | skills `macaw-observe`, `macaw-protect` |
+| `macaw-cc` | Claude Code | `/claudecode/*` | `/macaw-cc:observe`, `/macaw-cc:protect`, `/macaw-cc:mapl` |
+| `macaw-cx` | Codex | `/codex/*` | skills `macaw-observe`, `macaw-protect`, `mapl` |
 
 They are separate because both harnesses discover hooks at the same path
 (`hooks/hooks.json`), so one bundle cannot give them different ones. Claude Code
@@ -171,6 +171,24 @@ macaw-sidecar install --local     # this project
 macaw-sidecar install --system    # every directory; the sidecar runs as a service
 macaw-sidecar --status            # Sidecar: running (pid …, port 18820)
 ```
+
+## Writing Policies: /mapl
+
+Say what your agents may do in plain words; `mapl` writes the MAPL policies
+that do it, explains a policy, or proves what a policy guarantees for a call.
+
+```
+/macaw-cc:mapl only release managers can deploy to prod, and only after tests pass
+```
+
+In Codex, ask for the `mapl` skill.
+
+It answers from the [MAPL Policy Guide](https://www.macawsecurity.com/research/mapl-policy-guide),
+which it fetches on every run, and asks when a request can be read two ways.
+It writes complete policies, the tool code that records state, any extractors,
+verifiers and processors with their samples, and what must hold outside MACAW.
+With your permission it reads your workspace through `~/.macaw/config.json` to
+reuse what is there; it never writes to it. You save policies in the console.
 
 ## Running Alongside the Binary
 
