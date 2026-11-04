@@ -11,7 +11,44 @@ People know what they want their agents to be allowed to do; they do not know MA
 
 The MAPL Policy Guide is the only source of truth: https://www.macawsecurity.com/research/mapl-policy-guide
 
-Before every answer, fetch it with `curl -sL https://www.macawsecurity.com/docs/mapl-policy-guide.md` and read it in full. If you cannot fetch it, say so and stop. Use only what the guide defines; never invent a field, operator or behaviour.
+Before every answer, run this with `python3` and read the file it prints in full. It keeps a local copy and downloads the guide only when the site publishes a new version, checked against the published SHA-256. If it prints that the copy is cached, say you could not check for a newer version. If it fails, say so and stop. Use only what the guide defines; never invent a field, operator or behaviour.
+
+```python
+import glob, hashlib, json, os, sys, tempfile, urllib.request
+site = "https://www.macawsecurity.com"
+dirs = [os.path.expanduser("~/.cache/macaw"), os.path.join(tempfile.gettempdir(), "macaw")]
+fetch = lambda path: urllib.request.urlopen(site + path, timeout=30).read()
+sha = lambda data: hashlib.sha256(data).hexdigest()
+try:
+    manifest = json.loads(fetch("/docs/mapl-policy-guide.json"))
+except Exception:
+    copies = sorted((p for d in dirs for p in glob.glob(d + "/mapl-policy-guide-*.md")), key=os.path.getmtime)
+    if not copies:
+        sys.exit("cannot reach the MAPL Policy Guide")
+    print(copies[-1], "(cached; could not check for a newer version)")
+    sys.exit()
+name = f"mapl-policy-guide-{manifest['version']}.md"
+for d in dirs:
+    path = os.path.join(d, name)
+    if os.path.exists(path) and sha(open(path, "rb").read()) == manifest["sha256"]:
+        print(path)
+        sys.exit()
+data = fetch(manifest["url"])
+if sha(data) != manifest["sha256"]:
+    sys.exit("the downloaded guide does not match its published SHA-256")
+for d in dirs:
+    try:
+        os.makedirs(d, exist_ok=True)
+        tmp = os.path.join(d, f"{name}.{os.getpid()}")
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, os.path.join(d, name))
+    except OSError:
+        continue
+    print(os.path.join(d, name))
+    sys.exit()
+sys.exit("cannot save the MAPL Policy Guide")
+```
 
 ## The tenant
 

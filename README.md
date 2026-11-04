@@ -184,7 +184,9 @@ that do it, explains a policy, or proves what a policy guarantees for a call.
 In Codex, ask for the `mapl` skill.
 
 It answers from the [MAPL Policy Guide](https://www.macawsecurity.com/research/mapl-policy-guide),
-which it fetches on every run, and asks when a request can be read two ways.
+kept in `~/.cache/macaw` and downloaded again only when a new version is
+published, checked against its SHA-256. It asks when a request can be read two
+ways.
 It writes complete policies, the tool code that records state, any extractors,
 verifiers and processors with their samples, and what must hold outside MACAW.
 With your permission it reads your workspace through `~/.macaw/config.json` to
