@@ -1,7 +1,7 @@
 # MACAW for Claude Code and Codex
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.4-green.svg)](https://github.com/macawsecurity/macaw-plugin)
+[![Version](https://img.shields.io/badge/version-0.2.5-green.svg)](https://github.com/macawsecurity/macaw-plugin)
 [![Harness](https://img.shields.io/badge/harness-Claude%20Code%20%7C%20Codex-blue.svg)](https://github.com/macawsecurity/macaw-plugin)
 
 **Hooks that put every tool call, prompt, and skill load a coding agent makes through a policy decision before it runs.**
@@ -118,7 +118,7 @@ the harness reported it, with a timestamp in front. The file rotates at 4 MB,
 roughly ten thousand calls, keeping one previous generation.
 
 ```bash
-macaw-sidecar --view        # session → prompt → tool, if you have the binary
+macaw-sidecar view          # session → prompt → tool, if you have the binary
 jq . ~/.macaw/logs/observe-*.jsonl
 ```
 
@@ -168,8 +168,8 @@ approve in a browser, and registers hooks that can block. Or run it yourself:
 ```bash
 npm install -g @macaw-ai/coding-agents
 macaw-sidecar install --local     # this project
-macaw-sidecar install --system    # every directory; the sidecar runs as a service
-macaw-sidecar --status            # Sidecar: running (pid …, port 18820)
+macaw-sidecar install --global    # every directory; the sidecar runs as a service
+macaw-sidecar status              # Sidecar: running (pid …, port 18820)
 ```
 
 ## Writing Policies: /mapl

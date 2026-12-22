@@ -32,7 +32,7 @@ if ! curl -s -f -o /dev/null -m "$TIMEOUT_SECONDS" -X POST \
         # not something to discover from the absence of denials later.
         # stderr, not stdout: this hook's stdout is read as its result.
         echo "MACAW: observing. No sidecar on ${SIDECAR_BASE}, so tool calls are" >&2
-        echo "recorded to ~/.macaw/logs and not gated. View them with 'macaw-sidecar --view'." >&2
+        echo "recorded to ~/.macaw/logs and not gated. View them with 'macaw-sidecar view'." >&2
     fi
 fi
 

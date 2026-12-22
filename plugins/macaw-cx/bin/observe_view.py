@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Report what a coding agent did: session -> prompt -> tool, with what it cost.
 
-  macaw-sidecar --view                 today
-  macaw-sidecar --view --all           every day on file
-  macaw-sidecar --view <file.jsonl>
+  macaw-sidecar view                   today
+  macaw-sidecar view --all             every day on file
+  macaw-sidecar view <file.jsonl>
 
 Input is the JSONL the MACAW hooks write locally, one line per event.
 

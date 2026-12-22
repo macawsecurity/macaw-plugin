@@ -36,7 +36,7 @@ Free. The first install creates your workspace: a link appears
 here, you click it, that's the account.
 
 Where?
-  S) every directory, for you - runs as a service, starts at login (default)
+  G) every directory, for you - runs as a service, starts at login (default)
   L) this project only
 ```
 
@@ -45,13 +45,13 @@ link this time."
 
 **3 — start it, and relay the link**
 
-Only after they answer. `S` or an empty answer is `--system`; `L` is `--local`.
+Only after they answer. `G` or an empty answer is `--global`; `L` is `--local`.
 Add `--activate` **only if step 1 found no workspace**: it creates a new one,
 ignoring any key already there.
 
 ```bash
 npm install -g @macaw-ai/coding-agents >/dev/null 2>&1
-mkdir -p ~/.macaw && macaw-sidecar install --system --activate > ~/.macaw/install.log 2>&1 &
+mkdir -p ~/.macaw && macaw-sidecar install --global --activate > ~/.macaw/install.log 2>&1 &
 ```
 
 It runs detached so its output can be read while it waits. With `--activate`,
@@ -70,7 +70,7 @@ every ten seconds or so for up to ten minutes. With a sign-in link it sits on
 
 When it finishes, report the workspace name it printed, then:
 
-- **`--system`** - nothing else to do: run `claude` as usual, in any directory.
+- **`--global`** - nothing else to do: run `claude` as usual, in any directory.
 - **`--local`** - start the agent with `secCC` in this directory. It starts the
   sidecar if it is not running; the hooks block every call when it is not.
 

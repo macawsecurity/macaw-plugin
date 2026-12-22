@@ -17,7 +17,7 @@
 # soften a deny, and an empty reply still blocks, because something answered
 # and what it said was not a decision.
 #
-#   enforce   the default, and what `macaw-sidecar --install` registers. An installed
+#   enforce   the default, and what `macaw-sidecar install` registers. An installed
 #             gate that stops gating during an outage is not a gate.
 #   observe   what the plugin registers when it is the only thing installed:
 #             there is no enforcement to lose, and blocking every tool on a
@@ -65,7 +65,7 @@ if [ $curl_exit -ne 0 ]; then
         exit 0
     fi
     echo "MACAW: no sidecar at ${SIDECAR_BASE} (curl $curl_exit). Blocking." >&2
-    echo "Start it with 'macaw-sidecar --start', or check 'macaw-sidecar --status'." >&2
+    echo "Start it with 'macaw-sidecar start', or check 'macaw-sidecar status'." >&2
     exit 2  # BLOCKING ERROR - Claude Code will block the tool
 fi
 
