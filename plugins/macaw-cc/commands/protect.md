@@ -36,7 +36,7 @@ Free. The first install creates your workspace: a link appears
 here, you click it, that's the account.
 
 Where?
-  G) every directory, for you - runs as a service, starts at login (default)
+  G) every directory, for you - the sidecar starts at login (default)
   L) this project only
 ```
 
@@ -51,8 +51,12 @@ ignoring any key already there.
 
 ```bash
 npm install -g @macaw-ai/coding-agents >/dev/null 2>&1
-mkdir -p ~/.macaw && macaw-sidecar install --global --activate > ~/.macaw/install.log 2>&1 &
+mkdir -p ~/.macaw && macaw-sidecar install <SCOPE> [--activate] > ~/.macaw/install.log 2>&1 &
 ```
+
+`<SCOPE>` is `--global` or `--local`, from their answer. For example, `G` with
+no workspace found runs `macaw-sidecar install --global --activate`; `L` with
+one found runs `macaw-sidecar install --local`, from this project.
 
 It runs detached so its output can be read while it waits. With `--activate`,
 read `~/.macaw/install.log` every few seconds until a line with a URL appears,

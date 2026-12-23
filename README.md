@@ -136,8 +136,8 @@ They are separate because both harnesses discover hooks at the same path
 cannot install `macaw-cx` at all — it carries no `.claude-plugin/` manifest.
 
 Codex has no plugin slash commands; it rewrites `commands/` into skills with
-generated names. So macaw-cx ships the same two as skills, which you ask for
-rather than type.
+generated names. So macaw-cx ships observe and protect as skills, beside
+mapl, and you ask for them rather than type them.
 
 ## Hooks
 
@@ -168,7 +168,7 @@ approve in a browser, and registers hooks that can block. Or run it yourself:
 ```bash
 npm install -g @macaw-ai/coding-agents
 macaw-sidecar install --local     # this project
-macaw-sidecar install --global    # every directory; the sidecar runs as a service
+macaw-sidecar install --global    # every directory; the sidecar starts at login
 macaw-sidecar status              # Sidecar: running (pid …, port 18820)
 ```
 
