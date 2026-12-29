@@ -1012,7 +1012,7 @@ Wrap a condition in `{}` when one pattern is too broad on its own:
     "denied_parameters": {
       "tool:shell/*": {
         "command": [
-          "{params.command MATCHES '*curl*' AND params.command MATCHES '*| sh*'}"
+          "{params.command MATCHES '*rm *' AND params.command MATCHES '*-rf*'}"
         ]
       }
     }
@@ -3485,11 +3485,7 @@ If a rule is about a dataset, write it in that dataset's policy — not as a par
 
 4. **Check parameter constraints**: Even if resource is allowed, constraints can cause denial
 
-5. **Enable debug logging**:
-   ```bash
-   export MACAW_LOG_LEVEL=DEBUG
-   python your_app.py
-   ```
+5. **Enable debug logging**: set the client's log level to debug and run your app again.
 
 ### Common Issue 2: Attestation Verification Failing
 
@@ -4730,7 +4726,7 @@ Read it as: **inside this scope, the agent may read files and call its model, an
 - **The reference** is a full object reference in any namespace, such as `scope:read-only` or `bank:withdrawals-flow`: a lowercase namespace, `:`, and an object name from `A–Z a–z 0–9 _ . / - @ #`, without `..`. A prompt that starts with `#macaw-scope` in any other form is blocked, `#macaw-scope[read-only]` included.
 - **Only prompts you type count.** MACAW reads the commands from the prompt you submit. Text the model writes, a subagent's prompt included, never opens or closes a scope.
 - **Each conversation has its own scopes**, so several agents on one machine can each run in their own.
-- **A scope lasts as long as its conversation.** It stays open across a sidecar restart, a reboot and a resumed conversation (`claude -c`, `codex exec resume`, `agy -c`). A new conversation starts with none. A conversation that has not resumed for 30 days with a scope open is closed: a prompt that resumes it is blocked.
+- **A scope lasts as long as its conversation.** It stays open across a sidecar restart, a reboot and a resumed conversation (resumed in Claude Code, Codex or Antigravity). A new conversation starts with none. A conversation that has not resumed for 30 days with a scope open is closed: a prompt that resumes it is blocked.
 
 ### E.5 Worked Examples
 
@@ -4849,13 +4845,13 @@ To send package installs to security as well, redefine `package_install_approved
 
 #### A Team of Agents
 
-Three agents work on one repository at once, each in its own part. Alice, or an orchestrator, starts each one in its own scope:
+Three agents work on one repository at once, each in its own part. Alice, or an orchestrator, starts each one with a first prompt that opens its scope:
 
-```
-claude -p "#macaw-scope[scope:docs] write the API guide in docs/"
-codex exec "#macaw-scope[scope:frontend] fix the date picker in frontend/"
-agy -p "#macaw-scope[scope:review] review both changes and report"
-```
+| Agent | First prompt |
+|-------|--------------|
+| Claude Code | `#macaw-scope[scope:docs] write the API guide in docs/` |
+| Codex | `#macaw-scope[scope:frontend] fix the date picker in frontend/` |
+| Antigravity | `#macaw-scope[scope:review] review both changes and report` |
 
 `scope:frontend` is `scope:docs` with `frontend/**`.
 

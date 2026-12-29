@@ -48,9 +48,9 @@ The policy extends `bu:markets`, so it can only narrow what the business unit al
 
 It also explains what an existing policy does, and proves what a policy guarantees for a call.
 
-## Install
+## Get it
 
-Install MACAW MAPL from the Claude directory. In Claude Code, follow [Claude Code's plugin instructions](https://code.claude.com/docs/en/plugins/install) with the marketplace in [github.com/macawsecurity/macaw-plugin](https://github.com/macawsecurity/macaw-plugin).
+MACAW MAPL is in the Claude directory. In Claude Code, add it from the marketplace at [github.com/macawsecurity/macaw-plugin](https://github.com/macawsecurity/macaw-plugin); [Claude Code's plugin docs](https://code.claude.com/docs/en/plugins) explain how.
 
 Then say what you want:
 

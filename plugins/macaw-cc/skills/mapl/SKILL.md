@@ -185,7 +185,7 @@ alice ── tool:payments/send  amount=30000 ──►
                   risk_checked       recorded by tool:risk/check
                   transfer_approved  role:Banking.Approver  ⏳ if amount > 25000
   5 tool runs
-  6 processors    secret_scrubber    masks credentials in the result
+  6 processors    secret_scrubber    masks secrets in the result
 ```
 
 When state passes between tools, show where it is recorded and where it is read:
