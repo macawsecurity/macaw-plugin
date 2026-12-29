@@ -18,7 +18,7 @@
     {
       "name": "macaw-mapl",
       "source": "./plugins/macaw-mapl",
-      "description": "Say in plain words what your agents may do, and mapl writes the MACAW policies. Works in Claude chat, Cowork and Claude Code. Already included in macaw-cc."
+      "description": "Turns intent described in plain English into MACAW Agentic Policy Language (MAPL) policies. Works in Claude chat, Cowork and Claude Code. Already included in macaw-cc."
     }
   ]
 }

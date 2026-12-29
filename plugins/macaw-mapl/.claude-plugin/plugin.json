@@ -1,9 +1,29 @@
 {
   "name": "macaw-mapl",
-  "description": "Say in plain words what your agents may do, and mapl writes the MACAW policies: allow, block, limit or require approval for tools, MCP calls and LLM calls. It also explains what a policy does and proves whether it guarantees something.",
+  "displayName": "MACAW MAPL",
+  "description": "Turns intent described in plain English into MACAW Agentic Policy Language (MAPL) policies. MAPL was designed from the ground up for fine-grained agentic authorization: composable, inheritable policies, signed attestations for human and agent approvals, formal verification with Lean proofs, lineage across multi-hop workflows, and intent tracking. Learn more at macawsecurity.com/mapl.",
   "version": "0.2.6",
   "author": {
     "name": "MACAW"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "keywords": [
+    "AI controls",
+    "agent-security",
+    "agent-governance",
+    "agent-provenance",
+    "HITL",
+    "mcp",
+    "agentic policy language",
+    "intent-based policies",
+    "formal reasoning",
+    "formal verification",
+    "lean proofs"
+  ],
+  "homepage": "https://www.macawsecurity.com/mapl",
+  "repository": "https://github.com/macawsecurity/macaw-plugin",
+  "documentationUrl": "https://www.macawsecurity.com/research/mapl-policy-guide",
+  "supportUrl": "https://github.com/macawsecurity/macaw-plugin/issues",
+  "privacyPolicyUrl": "https://www.macawsecurity.com/privacy",
+  "termsOfServiceUrl": "https://www.macawsecurity.com/terms"
 }
