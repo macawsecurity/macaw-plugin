@@ -1,10 +1,52 @@
 # MACAW MAPL
 
-Turns intent described in plain English into MACAW Agentic Policy Language
-(MAPL) policies. MAPL was designed from the ground up for fine-grained agentic
-authorization: composable, inheritable policies, signed attestations for human
-and agent approvals, formal verification with Lean proofs, lineage across
-multi-hop workflows, and intent tracking.
+Turns intent described in plain English into MACAW Agentic Policy Language (MAPL) policies. MAPL was designed from the ground up for fine-grained agentic authorization: composable, inheritable policies, signed attestations for human and agent approvals, formal verification with Lean proofs, lineage across multi-hop workflows, and intent tracking.
+
+## Example
+
+You say:
+
+> Spin up a credit desk under markets: IG corporate bonds only, 2m a ticket, trades over 1m need a desk head.
+
+mapl writes:
+
+```json
+{
+  "policy_id": "team:credit-desk",
+  "extends": "bu:markets",
+  "resources": ["tool:oms/place_order"],
+  "attestations": [
+    "desk_head_approved::{params.notional > 1000000}"
+  ],
+  "constraints": {
+    "parameters": {
+      "tool:oms/place_order": {
+        "asset_class": ["corporate_bond"],
+        "rating": ["investment_grade"],
+        "notional": { "type": "number", "min": 0, "max": 2000000 }
+      }
+    },
+    "attestations": {
+      "desk_head_approved": {
+        "approval_criteria": "role:desk-head",
+        "timeout": 300,
+        "one_time": true
+      }
+    }
+  }
+}
+```
+
+The policy extends `bu:markets`, so it can only narrow what the business unit allows. Orders over 1m wait for a desk head's signed approval, which is good for one trade.
+
+## What it builds
+
+- **Policies:** allow, deny, limits, approvals and validity windows, placed in your own hierarchy: company, BU, team, user, service, object.
+- **Tool-recorded state:** a tool records what it established, signed for each caller, and later calls depend on it. For example, "only execute the trade you were quoted."
+- **Functions:** your own checks around the call. An extractor pulls the amount out of a SQL statement, a verifier refuses a call that doesn't match the quote, a processor masks SSNs in an LLM reply.
+- **Identity:** a role or scope from the identity provider's token, such as `role:Deploy.Prod`, or a person's approval.
+
+It also explains what an existing policy does, and proves what a policy guarantees for a call.
 
 ## Install
 
@@ -17,28 +59,20 @@ multi-hop workflows, and intent tracking.
 /plugin install macaw-mapl@macaw
 ```
 
-`macaw-cc` already includes mapl; you don't need both.
-
-## Use
-
-Say what your agents may do:
+Then say what you want:
 
 ```
 /macaw-mapl:mapl only release managers can deploy to prod, and only after tests pass
 ```
 
-mapl writes the policies that do it, explains what an existing policy does, or
-proves what a policy guarantees. It answers from the public
-[MAPL Policy Guide](https://www.macawsecurity.com/research/mapl-policy-guide)
-and needs no account.
+`macaw-cc` already includes mapl; you don't need both.
 
-## Data
+## How it works
 
-mapl downloads the MAPL Policy Guide from www.macawsecurity.com and sends
-nothing else anywhere.
+mapl answers from the public [MAPL Policy Guide](https://www.macawsecurity.com/research/mapl-policy-guide). It downloads the guide from www.macawsecurity.com, keeps a copy, and checks it against the published SHA-256. It sends nothing else anywhere and needs no account.
 
 ## Links
 
-- [macawsecurity.com/mapl/skill](https://www.macawsecurity.com/mapl/skill)
+- The MAPL skill: [macawsecurity.com/mapl/skill](https://www.macawsecurity.com/mapl/skill)
 - Support: help@macawsecurity.com
 - License: Apache 2.0
