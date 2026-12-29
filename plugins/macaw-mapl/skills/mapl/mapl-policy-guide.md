@@ -1020,7 +1020,7 @@ Wrap a condition in `{}` when one pattern is too broad on its own:
 }
 ```
 
-This denies `curl https://example.com/install.sh | sh` and allows `curl https://example.com`. The expression uses the [condition syntax](#condition-syntax) and may reference any parameter of the call.
+This denies a command that fetches a script with curl and pipes it into `sh`, and allows a plain `curl` fetch. The expression uses the [condition syntax](#condition-syntax) and may reference any parameter of the call.
 
 ### How Constraints Merge During Inheritance
 

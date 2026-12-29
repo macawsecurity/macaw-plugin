@@ -50,14 +50,7 @@ It also explains what an existing policy does, and proves what a policy guarante
 
 ## Install
 
-**Claude chat and Cowork:** install MACAW MAPL from the directory.
-
-**Claude Code:**
-
-```
-/plugin marketplace add macawsecurity/macaw-plugin
-/plugin install macaw-mapl@macaw
-```
+Install MACAW MAPL from the Claude directory. In Claude Code, follow [Claude Code's plugin instructions](https://code.claude.com/docs/en/plugins/install) with the marketplace in [github.com/macawsecurity/macaw-plugin](https://github.com/macawsecurity/macaw-plugin).
 
 Then say what you want:
 
@@ -77,6 +70,7 @@ For live access to your MACAW workspace from Claude Code, use the `macaw-cc` plu
 
 ## Links
 
+- Documentation: [macawsecurity.com/mapl](https://www.macawsecurity.com/mapl)
 - The MAPL skill: [macawsecurity.com/mapl/skill](https://www.macawsecurity.com/mapl/skill)
-- Support: help@macawsecurity.com
+- Support: support@macawsecurity.com
 - License: Apache 2.0

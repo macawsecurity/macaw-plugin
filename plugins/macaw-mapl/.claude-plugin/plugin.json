@@ -22,5 +22,6 @@
   ],
   "homepage": "https://www.macawsecurity.com/mapl/skill",
   "repository": "https://github.com/macawsecurity/macaw-plugin",
-  "documentationUrl": "https://www.macawsecurity.com/mapl"
+  "documentationUrl": "https://www.macawsecurity.com/mapl",
+  "supportUrl": "mailto:support@macawsecurity.com"
 }
