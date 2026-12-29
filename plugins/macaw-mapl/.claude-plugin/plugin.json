@@ -21,9 +21,5 @@
     "lean proofs"
   ],
   "homepage": "https://www.macawsecurity.com/mapl",
-  "repository": "https://github.com/macawsecurity/macaw-plugin",
-  "documentationUrl": "https://www.macawsecurity.com/research/mapl-policy-guide",
-  "supportUrl": "https://github.com/macawsecurity/macaw-plugin/issues",
-  "privacyPolicyUrl": "https://www.macawsecurity.com/privacy",
-  "termsOfServiceUrl": "https://www.macawsecurity.com/terms"
+  "repository": "https://github.com/macawsecurity/macaw-plugin"
 }
