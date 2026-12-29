@@ -18,7 +18,7 @@
     {
       "name": "macaw-mapl",
       "source": "./plugins/macaw-mapl",
-      "description": "Turns intent described in plain English into MACAW Agentic Policy Language (MAPL) policies. Works in Claude chat, Cowork and Claude Code. Already included in macaw-cc."
+      "description": "Specify controls for AI in plain English, and this skill converts them into MACAW Agentic Policy Language (MAPL) policies for enforcement and verification. Works in Claude chat, Cowork and Claude Code. Already included in macaw-cc."
     }
   ]
 }

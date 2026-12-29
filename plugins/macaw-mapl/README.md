@@ -1,6 +1,6 @@
 # MACAW MAPL
 
-Turns intent described in plain English into MACAW Agentic Policy Language (MAPL) policies. MAPL was designed from the ground up for fine-grained agentic authorization: composable, inheritable policies, signed attestations for human and agent approvals, formal verification with Lean proofs, lineage across multi-hop workflows, and intent tracking.
+Specify controls for AI in plain English, and this skill converts them into MACAW Agentic Policy Language (MAPL) policies for enforcement and verification. MAPL was designed from the ground up for fine-grained agentic authorization: composable, inheritable policies, signed attestations for human and agent approvals, formal verification with Lean proofs, lineage across multi-hop workflows, and intent tracking.
 
 ## Example
 
