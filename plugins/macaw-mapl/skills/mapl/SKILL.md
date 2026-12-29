@@ -9,75 +9,17 @@ People know what they want their agents to be allowed to do; they do not know MA
 
 ## The guide
 
-The MAPL Policy Guide is the only source of truth: https://www.macawsecurity.com/research/mapl-policy-guide
+The MAPL Policy Guide (version 3.9.0) is the only source of truth. It ships with this skill as `mapl-policy-guide.md`, in the same folder as this file.
 
-Before every answer, run this with `python3` and read the file it prints in full. It keeps a local copy and downloads the guide only when the site publishes a new version, checked against the published SHA-256. If it prints that the copy is cached, say you could not check for a newer version. If it fails, say so and stop. Use only what the guide defines; never invent a field, operator or behaviour.
-
-```python
-import glob, hashlib, json, os, sys, tempfile, urllib.request
-site = "https://www.macawsecurity.com"
-dirs = [os.path.expanduser("~/.cache/macaw"), os.path.join(tempfile.gettempdir(), "macaw")]
-fetch = lambda path: urllib.request.urlopen(site + path, timeout=30).read()
-sha = lambda data: hashlib.sha256(data).hexdigest()
-try:
-    manifest = json.loads(fetch("/docs/mapl-policy-guide.json"))
-except Exception:
-    copies = sorted((p for d in dirs for p in glob.glob(d + "/mapl-policy-guide-*.md")), key=os.path.getmtime)
-    if not copies:
-        sys.exit("cannot reach the MAPL Policy Guide")
-    print(copies[-1], "(cached; could not check for a newer version)")
-    sys.exit()
-name = f"mapl-policy-guide-{manifest['version']}.md"
-for d in dirs:
-    path = os.path.join(d, name)
-    if os.path.exists(path) and sha(open(path, "rb").read()) == manifest["sha256"]:
-        print(path)
-        sys.exit()
-data = fetch(manifest["url"])
-if sha(data) != manifest["sha256"]:
-    sys.exit("the downloaded guide does not match its published SHA-256")
-for d in dirs:
-    try:
-        os.makedirs(d, exist_ok=True)
-        tmp = os.path.join(d, f"{name}.{os.getpid()}")
-        with open(tmp, "wb") as f:
-            f.write(data)
-        os.replace(tmp, os.path.join(d, name))
-    except OSError:
-        continue
-    print(os.path.join(d, name))
-    sys.exit()
-sys.exit("cannot save the MAPL Policy Guide")
-```
+Before every answer, read it in full. Use only what the guide defines; never invent a field, operator or behaviour.
 
 ## The tenant
 
 A new policy, function or attestation can change what already exists: saving a policy id or a function name that exists replaces it for everyone that uses it, and an attestation name means the same thing in every policy that requires it. So before you build, ask once:
 
-> If you let me read your tenant, I'll reuse what is already there, show what this changes, and point out clashes. I only read; you save. Otherwise I'll work from what you give me.
+> Paste any existing policies or functions this might touch, and I'll reuse what is already there, show what this changes, and point out clashes. Otherwise I'll work from what you give me.
 
-**Connected.** With permission, read with the workspace API key in the person's MACAW config. Never print the key.
-
-```python
-import json, os, urllib.request
-cfg = json.load(open(os.path.expanduser("~/.macaw/config.json")))
-url = cfg.get("macaw_endpoint") or f"http://127.0.0.1:{cfg.get('http_port', 9312)}/rpc"
-def rpc(method, **params):
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
-    req = urllib.request.Request(url, body, {"Authorization": "Bearer " + cfg["api_key"],
-                                             "Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=10))["result"]
-
-rpc("get_policy_manifest")            # {"manifest": {policy_id: version}, "functions": {kind: {name: version}}}
-rpc("get_policy", policy_id="team:x") # {"policy": {...} or None}
-rpc("get_function", kind="verifiers", name="length_limit")   # {"function": {source, samples, ...}}
-```
-
-Read the manifest first, then the policies the request touches and their `extends` chains. When the answer names an attestation or a function, read every policy, to find where else that name is declared or applied.
-
-**Standalone.** Without permission, or without a config, use only what the person gives you, and mark each name you could not check: *check before saving: may already exist*.
-
-Either way you only read. Saving is the person's, in the console.
+Use only what the person gives you, and mark each name you could not check: *check before saving: may already exist*. You only read; saving is the person's, in the console.
 
 ## Build a control
 
@@ -97,7 +39,7 @@ Answer with, in this order, only the parts the control needs:
 - **Tool code:** where each attestation is recorded, as `python`.
 - **Functions:** each new function as `python`, with its samples; each existing one by name and version.
 - **Outside MACAW:** identity provider roles and scopes, approvers.
-- **Changes:** connected, each existing policy or function the change affects, and how; standalone, the names to check.
+- **Changes:** each existing policy or function you were given that the change affects, and how; and the names to check.
 - **Reasoning:** when the policy combines with others.
 
 If you asked questions, answer with the questions, and where you placed it and what that place inherits; no policy yet.
@@ -209,4 +151,4 @@ When policies combine, the tree: each policy, what it extends, and what it adds 
 
 ## Always
 
-If a policy extends a parent you do not have, read it or ask for it. Never write to the tenant or edit files. The person decides what to apply.
+If a policy extends a parent you do not have, ask for it. Never write to the tenant or edit files. The person decides what to apply.
