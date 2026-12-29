@@ -1020,7 +1020,7 @@ Wrap a condition in `{}` when one pattern is too broad on its own:
 }
 ```
 
-This denies a command that fetches a script with curl and pipes it into `sh`, and allows a plain `curl` fetch. The expression uses the [condition syntax](#condition-syntax) and may reference any parameter of the call.
+This denies a command that matches both patterns, and allows one that matches only the first. The expression uses the [condition syntax](#condition-syntax) and may reference any parameter of the call.
 
 ### How Constraints Merge During Inheritance
 
@@ -4840,7 +4840,7 @@ Alice's agent works on a bug report someone sent her. The web tools are off, and
 | Alice's agent calls | Result |
 |---------------------|--------|
 | Edit `README.md` | ✅ Allowed |
-| Bash `curl https://example.com -o page.html` | ⏳ Blocks for `network_approved` (`role:admin` and `role:security`, up to 60 s); denied without it |
+| Bash: save a web page to a file | ⏳ Blocks for `network_approved` (`role:admin` and `role:security`, up to 60 s); denied without it |
 | Bash `python3 -c "…"` | ⏳ Blocks for `interpreter_approved` (`role:admin` and `role:security`, up to 60 s); denied without it |
 | Bash `npm install` | ⏳ Blocks for `package_install_approved` (`role:admin`, from `app:agent-base`) |
 | WebFetch | ❌ Denied by `denied_resources` |
