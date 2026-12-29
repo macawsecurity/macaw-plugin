@@ -69,7 +69,11 @@ Then say what you want:
 
 ## How it works
 
-mapl answers from the public [MAPL Policy Guide](https://www.macawsecurity.com/research/mapl-policy-guide). It downloads the guide from www.macawsecurity.com, keeps a copy, and checks it against the published SHA-256. It sends nothing else anywhere and needs no account.
+mapl answers from the public [MAPL Policy Guide](https://www.macawsecurity.com/research/mapl-policy-guide). It downloads the guide from www.macawsecurity.com, keeps a copy in `~/.cache/macaw`, and checks it against the published SHA-256.
+
+If you have a MACAW workspace, mapl can also read the policies and functions already in it, so a new policy reuses what is there and doesn't clash with it. It asks first. With your permission, it reads the workspace API key and endpoint from `~/.macaw/config.json` on your machine and makes read-only calls to your MACAW control plane: the policy manifest, individual policies, and functions. It never prints the key and never writes anything; you save policies in the MACAW console.
+
+Without your permission, or without a MACAW config file, it works only from what you give it and needs no account.
 
 ## Links
 
