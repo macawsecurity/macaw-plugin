@@ -1,0 +1,9 @@
+{
+  "name": "macaw-mapl",
+  "description": "Say in plain words what your agents may do, and mapl writes the MACAW policies: allow, block, limit or require approval for tools, MCP calls and LLM calls. It also explains what a policy does and proves whether it guarantees something.",
+  "version": "0.2.6",
+  "author": {
+    "name": "MACAW"
+  },
+  "license": "Apache-2.0"
+}

@@ -14,6 +14,11 @@
       "name": "macaw-cx",
       "source": "./plugins/macaw-cx",
       "description": "Every prompt, tool call, MCP call, skill load and data access in Codex passes through MACAW first. Data stays on your device. Ask what your agent did, ask to turn on blocking, or ask mapl to write the policies."
+    },
+    {
+      "name": "macaw-mapl",
+      "source": "./plugins/macaw-mapl",
+      "description": "Say in plain words what your agents may do, and mapl writes the MACAW policies. Works in Claude chat, Cowork and Claude Code. Already included in macaw-cc."
     }
   ]
 }

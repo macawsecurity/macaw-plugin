@@ -1,7 +1,7 @@
 # MACAW for Claude Code and Codex
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.5-green.svg)](https://github.com/macawsecurity/macaw-plugin)
+[![Version](https://img.shields.io/badge/version-0.2.6-green.svg)](https://github.com/macawsecurity/macaw-plugin)
 [![Harness](https://img.shields.io/badge/harness-Claude%20Code%20%7C%20Codex-blue.svg)](https://github.com/macawsecurity/macaw-plugin)
 
 **Hooks that put every tool call, prompt, and skill load a coding agent makes through a policy decision before it runs.**
@@ -37,6 +37,15 @@ Learn more: https://macawsecurity.ai
 /plugin marketplace add macawsecurity/macaw-plugin
 /plugin install macaw-cc@macaw
 ```
+
+**Just the mapl skill** (Claude chat, Cowork, or Claude Code without the hooks):
+
+```
+/plugin install macaw-mapl@macaw
+```
+
+`macaw-cc` already includes mapl; install `macaw-mapl` only where you don't
+want the hooks.
 
 **Codex:**
 
